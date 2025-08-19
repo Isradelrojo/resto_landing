@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO -->
+<section id="presentacion" class="hero">
+  <h2>Bienvenidos a La Pulpería de Gouin</h2>
+  <p>Un rincón del campo donde tradición, sabores y encuentros se hacen presentes.</p>
+</section>
+
+<!-- EXPERIENCIAS -->
+<section id="experiencias" class="slider">
+  <h2>Nuestras Experiencias</h2>
+  <div class="cards">
+    
+    <!-- COMIDAS -->
+    <div class="card">
+      <img src="{{ url_for('static', filename='img/asado.avif') }}" alt="Asado criollo">
+      <div class="card-info">
+        <h3>Asado Criollo</h3>
+        <p>El clásico argentino hecho al asador, con el sabor auténtico del campo.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='img/empanadas.webp') }}" alt="Empanadas caseras">
+      <div class="card-info">
+        <h3>Empanadas Caseras</h3>
+        <p>Rellenas de carne cortada a cuchillo, fritas o al horno de barro.</p>
+      </div>
+    </div>
+
+    <!-- EVENTOS -->
+    <div class="card">
+      <img src="{{ url_for('static', filename='img/folcklore.jpeg') }}" alt="Encuentro folklórico">
+      <div class="card-info">
+        <h3>Noche Folklórica</h3>
+        <p>Peña con música en vivo y baile tradicional todos los sábados.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='img/famoso.jpg') }}" alt="Visita de famoso">
+      <div class="card-info">
+        <h3>Visita Especial</h3>
+        <p>El reconocido Arnold schwartzeneger nos visitó y actuó en vivo para los comensales.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMENTARIOS -->
+<section id="comentarios">
+  <h2>Lo que dicen nuestros visitantes</h2>
+  <ul class="reviews">
+    <!-- Ejemplos ficticios -->
+    <li>
+      <strong>Mariana G.</strong>  
+      ⭐⭐⭐⭐☆  
+      <p>Un lugar hermoso, la comida riquísima y la atención excelente.</p>
+    </li>
+    <li>
+      <strong>Carlos R.</strong>  
+      ⭐⭐⭐⭐⭐  
+      <p>Me encantó la peña folklórica del sábado, súper cálido y familiar.</p>
+    </li>
+    <li>
+      <strong>Lucía P.</strong>  
+      ⭐⭐⭐☆☆  
+      <p>El lugar es muy lindo, pero estaba un poco lleno. Igual volvería.</p>
+    </li>
+
+    <!-- Comentarios cargados por usuarios -->
+    {% for c in comentarios %}
+      <li>
+        <strong>{{ c.nombre }}</strong><br>
+        ⭐⭐⭐⭐☆ <!-- Por ahora estático, luego dinámico -->
+        <p>{{ c.comentario }}</p>
+      </li>
+    {% else %}
+      <p>Aún no hay comentarios, ¡sé el primero!</p>
+    {% endfor %}
+  </ul>
+</section>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title if title else "Restaurante de Campo" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <h1>La Pulpería de Gouin</h1>
+      <p>Sabores auténticos de campo</p>
+    </div>
+    <nav>
+      <a href="#presentacion">Inicio</a>
+      <a href="#experiencias">Comidas</a>
+      <a href="#comentarios">Comentarios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer id="contacto">
+    <p>&copy; 2025 Restaurante de Campo</p>
+    <a class="btn-whatsapp" href="{{ url_for('main.whatsapp') }}" target="_blank">Reservar por WhatsApp</a>
+    <a class="btn-instagram" href="https://instagram.com" target="_blank">Instagram</a>
+
+    <form action="{{ url_for('main.registrar') }}" method="POST">
+      <h3>Dejanos tus dudas y consultas</h3>
+      <input type="text" name="nombre" placeholder="Tu nombre" required>
+      <input type="email" name="email" placeholder="Tu correo" required>
+      <input type="tel" name="telefono" placeholder="Tu teléfono">
+      <textarea name="comentario" placeholder="Escribe tu consulta"></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </footer>
+</body>
+</html>
